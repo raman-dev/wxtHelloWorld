@@ -5,23 +5,27 @@ defineProps({
   msg: String,
 });
 
-const count = ref(0);
+async function changeBackground() {
+  const [tab] = await browser.tabs.query({
+    active: true,
+    currentWindow: true,
+  });
+
+  console.log('Active tab:', tab);
+  if (tab.id !== undefined){
+    browser.tabs.sendMessage(tab.id,{ command: "changeBackground" });
+  }
+}
 </script>
 
 <template>
   <h1>{{ msg }}</h1>
 
   <div class="card">
-    <button type="button" @click="count++">count is {{ count }}</button>
-     <p>cool</p>
+    <button class="btn btn-primary" @click="changeBackground">
+      change background
+    </button>
   </div>
-
-  <p>
-    Install
-    <a href="https://github.com/vuejs/language-tools" target="_blank">Volar</a>
-    in your IDE for a better DX
-  </p>
-  <p class="read-the-docs">Click on the WXT and Vue logos to learn more</p>
 </template>
 
 <style scoped>

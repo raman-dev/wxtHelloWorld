@@ -3,7 +3,7 @@ import HelloWorld from '@/components/HelloWorld.vue';
 </script>
 
 <template>
-  <div>
+  <div class="border border-2">
     <a href="https://wxt.dev" target="_blank">
       <img src="/wxt.svg" class="logo" alt="WXT logo" />
     </a>
@@ -11,7 +11,7 @@ import HelloWorld from '@/components/HelloWorld.vue';
       <img src="@/assets/vue.svg" class="logo vue" alt="Vue logo" />
     </a>
   </div>
-  <HelloWorld msg="WXT + Vue" />
+  <HelloWorld msg="Popup" />
 </template>
 
 <style scoped>
